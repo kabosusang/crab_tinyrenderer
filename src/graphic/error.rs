@@ -4,6 +4,7 @@ use std::fmt::{self, write};
 pub enum GraphicError {
     CanvasNewError { width: usize, height: usize },
     CanvasAddPointError { p1: usize, p2: usize },
+    CanvasAddLine { p1: usize, p2: usize },
 }
 
 impl std::fmt::Display for GraphicError {
@@ -14,6 +15,9 @@ impl std::fmt::Display for GraphicError {
             }
             GraphicError::CanvasAddPointError { p1, p2 } => {
                 write!(f, "CanvasNewError Point Invalid : {},{} ", p1, p2)
+            }
+            GraphicError::CanvasAddLine { p1, p2 } => {
+                write!(f, "CanvasNewError DrawLine Invalid : {},{} ", p1, p2)
             }
         }
     }

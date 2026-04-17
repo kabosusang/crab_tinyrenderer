@@ -73,14 +73,57 @@ impl Canvas {
     //Bresenham
     pub fn draw_line_bresenham(
         &mut self,
-        p1: (usize, usize),
-        p2: (usize, usize),
+        p1: (isize, isize),
+        p2: (isize, isize),
         color: Color,
-    ) -> () {
-		let add_lines = Line::BresenHam(p1.0,p1.1,p2.0,p2.1);
-		for point in add_lines {
+    ) -> Result<(), GraphicError> {
+        //坐标转换 从0,0 转换到 w/2 ,h/2
+        let point1: (usize, usize) = (
+            (p1.0 + (self.width / 2) as isize) as usize,
+            ((self.height / 2) as isize - p1.1) as usize,
+        );
+
+        let point2: (usize, usize) = (
+            (p2.0 + (self.width / 2) as isize) as usize,
+            ((self.height / 2) as isize - p2.1) as usize,
+        );
+
+        if point1.0 > self.width
+            || point1.1 > self.height
+            || point2.0 > self.width
+            || point2.1 > self.height
+        {
+            return Err(GraphicError::CanvasAddLine {
+                p1: point1,
+                p2: point2,
+            });
+        }
+
+        let add_lines = Line::BresenHam(point1.0, point1.1, point2.0, point2.1);
+
+        for point in add_lines {
             self.draw_point(point.0, point.1, color);
         }
-		()
+
+        Ok(())
+    }
+
+    //线框三角形
+    pub fn draw_wireframe_triangle(
+        &mut self,
+        p1: (isize, isize),
+        p2: (isize, isize),
+        p3: (isize, isize),
+        color: Option<Color>,
+    ) -> Result<(), GraphicError> {
+		let color = color.unwrap_or_default();
+		
+        self.draw_line_bresenham((p1.0, p1.1), (p2.0, p2.1), color)?;
+
+        self.draw_line_bresenham((p2.0, p2.1), (p3.0, p3.1), color)?;
+
+        self.draw_line_bresenham((p3.0, p3.1), (p1.0, p1.1), color)?;
+
+        Ok(())
     }
 }

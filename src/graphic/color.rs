@@ -1,11 +1,16 @@
 
 
-
 #[derive(Debug, Clone, Copy)]
 pub struct Color {
     pub r: u8,
     pub g: u8,
     pub b: u8,
+}
+
+impl Default for Color {
+    fn default() -> Self {
+        Color::BLACK
+    }
 }
 
 impl Color {

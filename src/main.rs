@@ -5,8 +5,8 @@ use crate::graphic::{canvas::Canvas, color::Color};
 mod graphic;
 mod math;
 
-const WIDTH: usize = 800;
-const HEIGHT: usize = 600;
+const WIDTH: usize = 1200;
+const HEIGHT: usize = 800;
 
 fn main() {
     // 创建画布
@@ -31,11 +31,9 @@ fn main() {
     // 3. 主循环
     while window.is_open() && !window.is_key_down(Key::Escape) {
         canvas.clear_color(Color::BLACK);
-		canvas.draw_line_dda((100,100),(200,200),Color::GREEN).unwrap();
-		canvas.draw_line_dda((200,200),(300,300),Color::RED);
 
+        canvas.draw_wireframe_triangle((-200, -250), (200, 50), (20, 250), Some(Color::RED)).unwrap();
 
-		
         // 将缓冲区的内容刷新到窗口上
         window
             .update_with_buffer(canvas.as_ref(), WIDTH, HEIGHT)

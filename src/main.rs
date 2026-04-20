@@ -1,12 +1,14 @@
 use minifb::{Key, Window, WindowOptions};
 
-use crate::graphic::{canvas::Canvas, color::Color};
+use crate::graphic::{canvas::Canvas, color::Color, scene::Scene};
 
 mod graphic;
 mod math;
 
-const WIDTH: usize = 1200;
-const HEIGHT: usize = 800;
+const WIDTH: usize = 800;
+const HEIGHT: usize = 600;
+
+
 
 fn main() {
     // 创建画布
@@ -17,6 +19,12 @@ fn main() {
             return;
         }
     };
+    // 创建屏幕
+    let scene = Scene::new()
+        .with_viewport_size(1.0f32)
+        .with_projection_plane_z(1.0f32);
+
+
 
     // 2. 创建窗口
     let mut window = Window::new(
@@ -31,8 +39,9 @@ fn main() {
     // 3. 主循环
     while window.is_open() && !window.is_key_down(Key::Escape) {
         canvas.clear_color(Color::BLACK);
+		canvas.draw_cube_wireframe(&scene).unwrap();
 
-        canvas.draw_wireframe_triangle((-200, -250), (200, 50), (20, 250), Some(Color::RED)).unwrap();
+		
 
         // 将缓冲区的内容刷新到窗口上
         window
